@@ -1,0 +1,71 @@
+services:
+  api:
+    build: .
+    container_name: janaseva-api
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://janaseva:janaseva123@postgres:5432/janaseva
+      - REDIS_URL=redis://redis:6379
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - janaseva-net
+
+  telegram-bot:
+    build: .
+    container_name: janaseva-bot
+    command: python -m app.bot.telegram_bot
+    env_file: .env
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - janaseva-net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: janaseva-tunnel
+    command: tunnel --protocol http2 run
+    env_file: .env.tunnel
+    network_mode: host
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: janaseva-db
+    environment:
+      POSTGRES_USER: janaseva
+      POSTGRES_PASSWORD: janaseva123
+      POSTGRES_DB: janaseva
+    volumes:
+      - janaseva_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U janaseva"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - janaseva-net
+
+  redis:
+    image: redis:alpine
+    container_name: janaseva-redis
+    networks:
+      - janaseva-net
+    restart: unless-stopped
+
+volumes:
+  janaseva_data:
+
+networks:
+  janaseva-net:
+    driver: bridge

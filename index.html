@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JanaSeva | Find Trusted Tutors, Home Repair & Local Experts in Kerala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display.swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CACHE BUSTING: Updated version number to v1.0.2 -->
+    <link rel="stylesheet" href="style.css?v=1.0.2">
+
+    <style>
+    .card-icon { font-size: 3rem !important; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 16px; margin: 0 auto 1rem; transition: transform 0.2s; }
+    .category-card:hover .card-icon { transform: scale(1.15); }
+    </style>
+    
+</head>
+<body class="bg-white font-[Poppins]">
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg sticky top-0 z-40 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-bold"><span class="text-primary">Jana</span><span class="text-accent">Seva</span></a>
+            <nav class="hidden lg:flex items-center space-x-8 text-base font-medium">
+                <a href="#categories" class="nav-link text-gray-700 hover:text-primary">Categories</a>
+                <a href="#how-it-works" class="nav-link text-gray-700 hover:text-primary">How It Works</a>
+            </nav>
+            <div id="header-auth-container" class="flex items-center space-x-4">
+                <!-- Logged Out View -->
+                <div id="login-container">
+                    <button id="loginBtn" class="btn-primary font-semibold px-5 py-2 rounded-full text-sm">Login / Register</button>
+                </div>
+                <!-- Logged In View -->
+                <div id="user-info-container" class="hidden relative">
+                    <button id="user-dropdown-toggle" class="flex items-center space-x-3 focus:outline-none">
+                        <img id="header-user-avatar" class="w-10 h-10 rounded-full object-cover">
+                        <span id="user-name" class="font-semibold text-sm hidden md:block"></span>
+                        <i class="fas fa-chevron-down text-xs text-gray-500"></i>
+                    </button>
+                    <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl z-50 py-1">
+                        <a href="dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Dashboard</a>
+                        <button id="logoutBtn" class="w-full text-left block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <button id="mobile-menu-btn" class="lg:hidden text-neutral-dark"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white shadow-lg">
+            <!-- Mobile nav content here -->
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-20 pb-24 text-center bg-white">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-4">Find the Right Professionals in <span class="text-primary">Kerala</span></h1>
+                <p class="text-lg text-neutral-gray mb-8">From tutors to technicians, get connected with trusted experts.</p>
+                <form id="search-form" class="max-w-2xl mx-auto flex bg-white rounded-full p-2 shadow-lg">
+                    <input type="search" id="search-input" placeholder="Search for 'plumber', 'tutor' or a name..." class="w-full bg-transparent p-3 border-none focus:ring-0">
+                    <button type="submit" class="btn-accent font-bold px-8 py-3 rounded-full">Search</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold">Explore Our Services</h2>
+                    <p class="text-neutral-gray mt-2">Find trusted professionals for every need.</p>
+                </div>
+                <div id="category-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                     <div class="category-card"><i class="fa-solid fa-house-chimney-window card-icon text-teal-500"></i><h3 class="font-bold mt-4 text-gray-800">Home & Garden</h3><p class="text-sm text-gray-500">Cleaning, Plumbing, Electricians</p></div>
+                    <div class="category-card"><i class="fa-solid fa-graduation-cap card-icon text-amber-500"></i><h3 class="font-bold mt-4 text-gray-800">Tutors & Education</h3><p class="text-sm text-gray-500">Academics, Languages, Music</p></div>
+                    <div class="category-card"><i class="fa-solid fa-heart-pulse card-icon text-emerald-500"></i><h3 class="font-bold mt-4 text-gray-800">Health & Wellness</h3><p class="text-sm text-gray-500">Fitness, Yoga, Massage</p></div>
+                    <div class="category-card"><i class="fa-solid fa-wand-magic-sparkles card-icon text-cyan-500"></i><h3 class="font-bold mt-4 text-gray-800">Beauty & Style</h3><p class="text-sm text-gray-500">Hair, Makeup, Salons</p></div>
+                    <div class="category-card"><i class="fa-solid fa-camera-retro card-icon text-indigo-500"></i><h3 class="font-bold mt-4 text-gray-800">Creatives & Events</h3><p class="text-sm text-gray-500">Photo, Video, Planners</p></div>
+                    <div class="category-card"><i class="fa-solid fa-screwdriver-wrench card-icon text-sky-500"></i><h3 class="font-bold mt-4 text-gray-800">Repairs & Auto</h3><p class="text-sm text-gray-500">Appliances, Electronics, Auto</p></div>
+                    <div class="category-card"><i class="fa-solid fa-briefcase card-icon text-rose-500"></i><h3 class="font-bold mt-4 text-gray-800">Business & Tech</h3><p class="text-sm text-gray-500">Web Dev, IT Support, Marketing</p></div>
+                    <div class="category-card"><i class="fa-solid fa-palette card-icon text-orange-500"></i><h3 class="font-bold mt-4 text-gray-800">Lessons & Hobbies</h3><p class="text-sm text-gray-500">Driving, Sports, Art Classes</p></div>
+                    <div class="category-card"><i class="fa-solid fa-people-roof card-icon text-lime-500"></i><h3 class="font-bold mt-4 text-gray-800">Family & Pets</h3><p class="text-sm text-gray-500">Nannies, Elder Care, Dog Walkers</p></div>
+                    <div class="category-card"><i class="fa-solid fa-truck-fast card-icon text-blue-500"></i><h3 class="font-bold mt-4 text-gray-800">Transport</h3><p class="text-sm text-gray-500">Movers, Drivers, Couriers</p></div>
+                    <div class="category-card"><i class="fa-solid fa-scale-balanced card-icon text-violet-500"></i><h3 class="font-bold mt-4 text-gray-800">Legal & Finance</h3><p class="text-sm text-gray-500">Lawyers, Accountants, Advisors</p></div>
+                    <div class="category-card"><i class="fa-solid fa-laptop-code card-icon text-fuchsia-500"></i><h3 class="font-bold mt-4 text-gray-800">Digital Services</h3><p class="text-sm text-gray-500">SEO, SMM, Content Creators</p></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-24 bg-white"><div class="container mx-auto px-6"><div class="text-center mb-16"><h2 class="text-4xl font-bold">Get Started in 3 Easy Steps</h2></div><div class="grid md:grid-cols-3 gap-12 text-center"><div class="p-4"><h3>1. Search</h3><p>Tell us what you need.</p></div><div class="p-4"><h3>2. Compare</h3><p>Review profiles and quotes.</p></div><div class="p-4"><h3>3. Book</h3><p>Schedule your service with confidence.</p></div></div></div></section>
+
+    </main>
+
+    <footer class="bg-neutral-dark text-white pt-16 pb-8"><div class="container mx-auto px-6"><div class="border-t border-gray-700 pt-8 text-center"><p>&copy; 2025 JanaSeva. All Rights Reserved.</p></div></div></footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg w-full max-w-md relative p-8">
+            <button id="closeAuthModalBtn" class="absolute top-4 right-4 text-2xl font-bold text-gray-500 hover:text-gray-800">&times;</button>
+            
+            <div id="auth-view-container">
+                <!-- Initial View: Choose Method -->
+                <div id="initial-auth-view" class="space-y-4">
+                    <h2 class="text-2xl font-bold text-center">Join JanaSeva</h2>
+                    <p class="text-center text-gray-600">First, let's get you started.</p>
+                    <button id="google-signin-btn" class="w-full py-3 border rounded-lg flex items-center justify-center space-x-2 hover:bg-gray-50"><img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" class="h-5" alt="Google logo"><span>Continue with Google</span></button>
+                    <div class="relative flex py-2 items-center"><div class="flex-grow border-t border-gray-300"></div><span class="flex-shrink mx-4 text-gray-400">or</span><div class="flex-grow border-t border-gray-300"></div></div>
+                    <div>
+                        <input type="email" id="email-input" class="w-full p-3 border rounded-lg" placeholder="Enter your email">
+                        <button id="email-initial-continue-btn" class="mt-3 w-full btn-primary py-3 rounded-lg">Continue with Email</button>
+                    </div>
+                </div>
+
+                <!-- Password View: Login or Register -->
+                <div id="password-auth-view" class="hidden space-y-4">
+                    <button id="email-back-btn" class="text-sm text-gray-600 hover:text-black">&larr; Back to previous step</button>
+                    <h2 id="password-view-title" class="text-2xl font-bold text-center">Welcome Back!</h2>
+                    <p id="email-display" class="text-center bg-gray-100 p-2 rounded-md truncate"></p>
+                    <div>
+                        <input type="password" id="password-input" class="w-full p-3 border rounded-lg" placeholder="Enter your password">
+                        <button id="password-action-btn" class="mt-3 w-full btn-primary py-3 rounded-lg">Sign In</button>
+                    </div>
+                </div>
+
+                <!-- Verification View -->
+                <div id="verification-view" class="hidden text-center space-y-4">
+                    <h2 class="text-2xl font-bold">Check Your Email</h2>
+                    <p>A verification link has been sent to <strong id="verification-email-display"></strong>. Please check your inbox to continue.</p>
+                </div>
+            </div>
+            <p id="auth-error" class="hidden mt-4 text-xs text-center text-red-600"></p>
+        </div>
+    </div>
+    
+    <!-- CACHE BUSTING: Updated version number to v1.0.2 -->
+    <script type="module" src="script.js?v=1.0.2"></script>
+
+<script>
+// Google OAuth Login
+const API_URL = window.location.hostname === 'localhost' 
+  ? 'http://localhost:8000' 
+  : 'https://janasevanam.com';
+
+async function loginWithGoogle() {
+  try {
+    const resp = await fetch(`${API_URL}/api/auth/google`);
+    const data = await resp.json();
+    window.location.href = data.url;
+  } catch (e) {
+    alert('Login failed: ' + e.message);
+  }
+}
+
+// Handle callback
+if (window.location.pathname === '/auth/callback') {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('token');
+  if (token) {
+    localStorage.setItem('janaseva_token', token);
+    localStorage.setItem('janaseva_name', params.get('name') || 'User');
+    window.location.href = '/';
+  }
+}
+
+// Check if logged in
+const savedToken = localStorage.getItem('janaseva_token');
+if (savedToken) {
+  document.getElementById('login-container')?.classList.add('hidden');
+  document.getElementById('user-info-container')?.classList.remove('hidden');
+  const userName = localStorage.getItem('janaseva_name');
+  if (userName) {
+    const nameEl = document.getElementById('user-name');
+    if (nameEl) nameEl.textContent = userName;
+  }
+}
+
+// Attach to login button
+document.addEventListener('DOMContentLoaded', () => {
+  const loginBtn = document.getElementById('loginBtn');
+  if (loginBtn) loginBtn.onclick = loginWithGoogle;
+});
+</script>
+
+</body>
+</html>
+
